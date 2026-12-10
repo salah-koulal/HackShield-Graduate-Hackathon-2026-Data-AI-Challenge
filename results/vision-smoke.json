@@ -1,0 +1,64 @@
+{
+  "input": "data/sample-claim/damage-left-side.svg",
+  "purpose": "Real-model execution on a rasterized synthetic diagram; not photo accuracy evaluation",
+  "elapsed_seconds_including_load": 4.869,
+  "result": {
+    "evidences": [
+      {
+        "evidence_id": "ev-image-0ef8b9ea174933e8-quality",
+        "source_type": "image",
+        "claim": "Measured image dimensions and luminance statistics.",
+        "confidence": 1.0,
+        "source_ref": "synthetic-diagram-smoke.png",
+        "attributes": {
+          "width": 2400,
+          "height": 1400,
+          "mean_luminance": 212.96,
+          "luminance_stddev": 52.774,
+          "confidence_basis": "deterministic_pixel_measurements",
+          "quality_gate_passed": true
+        }
+      },
+      {
+        "evidence_id": "ev-image-0ef8b9ea174933e8-vehicle-relevance",
+        "source_type": "image",
+        "claim": "CLIP vehicle-image prompt similarity; vehicle presence is not verified.",
+        "confidence": 0.45149901509284973,
+        "source_ref": "synthetic-diagram-smoke.png",
+        "attributes": {
+          "model_id": "openai/clip-vit-base-patch32",
+          "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+          "confidence_basis": "uncalibrated_clip_softmax_over_fixed_prompts",
+          "requires_human_review": true,
+          "experimental": true,
+          "prompts": [
+            "a photograph of a car or a close-up of a car body panel",
+            "a photograph of a document or a screenshot",
+            "a photograph of something other than a vehicle"
+          ],
+          "scores": [
+            0.45149901509284973,
+            0.187500461935997,
+            0.36100050806999207
+          ],
+          "vehicle_relevance_score": 0.45149901509284973
+        }
+      }
+    ],
+    "issues": [
+      {
+        "source_ref": "synthetic-diagram-smoke.png",
+        "code": "low_quality",
+        "message": "Model could not establish vehicle relevance; damage analysis withheld"
+      }
+    ]
+  },
+  "model_accuracy_evaluated": false,
+  "validation": {
+    "unit_tests_passed": 106,
+    "python": "3.12",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "pillow": "12.3.0"
+  }
+}

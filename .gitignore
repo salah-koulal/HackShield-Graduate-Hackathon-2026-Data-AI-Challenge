@@ -21,3 +21,8 @@ uploads/
 *.pt
 *.pth
 *.onnx
+
+
+
+# tests folder
+tests/
