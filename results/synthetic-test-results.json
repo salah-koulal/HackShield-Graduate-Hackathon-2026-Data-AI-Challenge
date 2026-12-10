@@ -1,0 +1,222 @@
+{
+  "generated_at": "2026-12-10T22:52:32.483227+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "dataset": "data/synthetic-dataset",
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 4,
+    "decision_accuracy": 1.0,
+    "human_review_rate": 0.5,
+    "fraud_recall": 1.0,
+    "mean_elapsed_seconds": 0.272,
+    "max_elapsed_seconds": 0.278
+  },
+  "cases": [
+    {
+      "case": "CLM-SYN-001",
+      "submitted_claim_id": "CLM-001",
+      "status": "completed",
+      "elapsed_seconds": 0.278,
+      "decision": "covered",
+      "route": "automatic",
+      "coverage_decision": "covered",
+      "fraud_risk": "low",
+      "fraud_score": 0.05,
+      "confidence": 0.85,
+      "citations": [
+        "C-01",
+        "C-05",
+        "C-04",
+        "C-03",
+        "C-02"
+      ],
+      "consistency": "ambiguous",
+      "evidence_count": 19,
+      "evidence_types": {
+        "form": 8,
+        "image": 1,
+        "pdf": 5,
+        "contract": 5
+      },
+      "risk_indicator_count": 1,
+      "extraction_issues": [
+        {
+          "source_ref": "CLM-001/damage-left-side.png",
+          "code": "extraction_failed",
+          "message": "Vision model unavailable or inference output invalid; check runtime logs and local weights"
+        }
+      ],
+      "expected": {
+        "claim_id": "CLM-SYN-001",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "checks": {
+        "completed": true,
+        "decision": true,
+        "route": true,
+        "coverage_decision": true,
+        "fraud_risk": true,
+        "required_citations": true
+      },
+      "passed": true
+    },
+    {
+      "case": "CLM-SYN-002",
+      "submitted_claim_id": "CLM-002",
+      "status": "completed",
+      "elapsed_seconds": 0.273,
+      "decision": "manual_review",
+      "route": "human_review",
+      "coverage_decision": "undetermined",
+      "fraud_risk": "unknown",
+      "fraud_score": 0.05,
+      "confidence": null,
+      "citations": [
+        "C-05",
+        "C-01",
+        "C-04",
+        "C-03",
+        "C-02"
+      ],
+      "consistency": "ambiguous",
+      "evidence_count": 14,
+      "evidence_types": {
+        "form": 8,
+        "image": 1,
+        "contract": 5
+      },
+      "risk_indicator_count": 1,
+      "extraction_issues": [
+        {
+          "source_ref": "CLM-002/damage-front-bumper.png",
+          "code": "extraction_failed",
+          "message": "Vision model unavailable or inference output invalid; check runtime logs and local weights"
+        }
+      ],
+      "expected": {
+        "claim_id": "CLM-SYN-002",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "checks": {
+        "completed": true,
+        "decision": true,
+        "route": true,
+        "coverage_decision": true,
+        "fraud_risk": true,
+        "required_citations": true
+      },
+      "passed": true
+    },
+    {
+      "case": "CLM-SYN-003",
+      "submitted_claim_id": "CLM-003",
+      "status": "completed",
+      "elapsed_seconds": 0.268,
+      "decision": "fraud_review",
+      "route": "fraud_review",
+      "coverage_decision": "undetermined",
+      "fraud_risk": "high",
+      "fraud_score": 1.0,
+      "confidence": 0.9,
+      "citations": [
+        "C-01",
+        "C-05",
+        "C-04",
+        "C-03",
+        "C-02"
+      ],
+      "consistency": "inconsistent",
+      "evidence_count": 19,
+      "evidence_types": {
+        "form": 8,
+        "image": 1,
+        "pdf": 5,
+        "contract": 5
+      },
+      "risk_indicator_count": 5,
+      "extraction_issues": [
+        {
+          "source_ref": "CLM-003/damage-left-side.png",
+          "code": "extraction_failed",
+          "message": "Vision model unavailable or inference output invalid; check runtime logs and local weights"
+        }
+      ],
+      "expected": {
+        "claim_id": "CLM-SYN-003",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ]
+      },
+      "checks": {
+        "completed": true,
+        "decision": true,
+        "route": true,
+        "coverage_decision": true,
+        "fraud_risk": true,
+        "required_citations": true
+      },
+      "passed": true
+    },
+    {
+      "case": "CLM-SYN-004",
+      "submitted_claim_id": "CLM-004",
+      "status": "completed",
+      "elapsed_seconds": 0.268,
+      "decision": "not_covered",
+      "route": "automatic",
+      "coverage_decision": "not_covered",
+      "fraud_risk": "low",
+      "fraud_score": 0.7,
+      "confidence": 0.9,
+      "citations": [
+        "C-02",
+        "C-01",
+        "C-05",
+        "C-04",
+        "C-03"
+      ],
+      "consistency": "inconsistent",
+      "evidence_count": 18,
+      "evidence_types": {
+        "form": 8,
+        "pdf": 5,
+        "contract": 5
+      },
+      "risk_indicator_count": 2,
+      "extraction_issues": [],
+      "expected": {
+        "claim_id": "CLM-SYN-004",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "checks": {
+        "completed": true,
+        "decision": true,
+        "route": true,
+        "coverage_decision": true,
+        "fraud_risk": true,
+        "required_citations": true
+      },
+      "passed": true
+    }
+  ]
+}

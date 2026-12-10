@@ -1,4 +1,12 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
+import sys
+
+_BACKEND_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _BACKEND_DIR.parent
+for _path in (str(_REPO_ROOT), str(_BACKEND_DIR)):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
@@ -9,11 +17,17 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api.claims import router as claims_router
 from config import settings
+from database.base import Base
+from database.connection import engine
+import database.models  # noqa: F401  (register ORM models)
+from database.seed import seed
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings.upload_path.mkdir(parents=True, exist_ok=True)
+    Base.metadata.create_all(bind=engine)
+    seed()
     yield
 
 
@@ -22,8 +36,8 @@ app = FastAPI(
     version="1.0.0",
     description=(
         "Backend for the insurance claim assessment application. "
-        "Handles claim intake, document storage and claim status management. "
-        "AI analysis modules are intentionally not implemented yet."
+        "Handles claim intake, document storage, claim status management and "
+        "the end-to-end parsing, vision, RAG, fraud, consistency and decision pipeline."
     ),
     lifespan=lifespan,
 )

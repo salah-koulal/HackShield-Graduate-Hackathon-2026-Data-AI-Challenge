@@ -1,5 +1,6 @@
 from fastapi import (
     APIRouter,
+    BackgroundTasks,
     Depends,
     File,
     Form,
@@ -18,6 +19,7 @@ from api.schemas import (
     ClaimStatusResponse,
 )
 from api.services import claim_service
+from api.services.analysis_service import run_claim_analysis
 from api.services.file_service import (
     SavedFile,
     delete_saved_files,
@@ -34,6 +36,7 @@ router = APIRouter(prefix="/api/claims", tags=["claims"])
     summary="Create a new insurance claim",
 )
 async def create_claim(
+    background_tasks: BackgroundTasks,
     user_id: str = Form(...),
     claim_type: str = Form(...),
     description: str = Form(...),
@@ -73,6 +76,8 @@ async def create_claim(
     except Exception:
         delete_saved_files(saved_files)
         raise
+
+    background_tasks.add_task(run_claim_analysis, claim.id)
 
     return ClaimCreateResponse(
         claim_id=claim.claim_id,

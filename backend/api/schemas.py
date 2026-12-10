@@ -20,6 +20,7 @@ class AssessmentDecision(BaseModel):
     decision: str
     confidence: float | None = None
     reason: str
+    route: str | None = None
 
 
 class ClaimAssessmentResponse(BaseModel):

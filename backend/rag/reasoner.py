@@ -328,7 +328,7 @@ class LLMClient:
         except ImportError as exc:
             raise LLMError(
                 "LLM calls require 'httpx' when LangChain is unavailable. "
-                "Install it with: pip install httpx"
+                "Install it with: uv sync"
             ) from exc
 
         provider = self.settings.provider

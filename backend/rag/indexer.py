@@ -533,7 +533,7 @@ class DocumentLoader:
             except ImportError as exc:
                 raise DocumentLoadError(
                     "PDF indexing requires the 'pypdf' package. "
-                    "Install it with: pip install pypdf"
+                    "Install it with: uv sync"
                 ) from exc
 
         try:
@@ -809,7 +809,7 @@ class EmbeddingService:
             if not self._allow_hashing_fallback:
                 raise EmbeddingError(
                     "Sentence Transformers is not installed. Install it with: "
-                    "pip install sentence-transformers"
+                    "uv sync --extra rag"
                 ) from exc
             logger.warning(
                 "sentence-transformers is unavailable; using deterministic hashing "
@@ -1078,7 +1078,7 @@ class PgVectorStore(BaseVectorStore):
         except ImportError as exc:
             raise VectorStoreError(
                 "PostgreSQL storage requires 'psycopg'. Install it with: "
-                "pip install 'psycopg[binary]'"
+                "uv sync"
             ) from exc
 
         try:

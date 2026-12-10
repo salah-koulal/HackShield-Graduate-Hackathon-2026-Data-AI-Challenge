@@ -1,12 +1,49 @@
+# Secrets and local environment
 .env
 .env.*
 !.env.example
+
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
 .pytest_cache/
-.next/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
 node_modules/
-data/raw/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# Runtime databases and uploaded files
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/README.md
+
+# Logs and temporary files
 *.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large/local datasets downloaded by teams
+data/raw/
+
+# Organiser-only files
 participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx

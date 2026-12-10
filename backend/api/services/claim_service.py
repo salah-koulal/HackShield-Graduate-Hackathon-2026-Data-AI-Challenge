@@ -176,12 +176,20 @@ def get_assessment(db: Session, claim: Claim) -> dict[str, Any]:
             "decision": "manual_review",
             "confidence": None,
             "reason": "Assessment is not yet available",
+            "route": "human_review",
         }
     else:
+        decision_value = latest_decision.decision
+        route = {
+            "covered": "automatic",
+            "not_covered": "automatic",
+            "fraud_review": "fraud_review",
+        }.get(decision_value, "human_review")
         assessment = {
-            "decision": latest_decision.decision,
+            "decision": decision_value,
             "confidence": latest_decision.confidence,
             "reason": latest_decision.reason or "",
+            "route": route,
         }
 
     return {

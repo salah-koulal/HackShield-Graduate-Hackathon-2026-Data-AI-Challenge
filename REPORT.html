@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VeriClaim - Hackathon Project Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #1f2937;
+    font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.42;
+  }
+  h1, h2, h3 { color: #0f3d3e; margin: 0; }
+  h1 { font-size: 30pt; letter-spacing: -0.5pt; line-height: 1.05; }
+  h2 {
+    font-size: 14.5pt;
+    margin: 17px 0 7px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid #d6e4e1;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 10.8pt; margin: 10px 0 4px; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 4px 0 6px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0; page-break-inside: avoid; }
+  th, td { border: 1px solid #d8e1df; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: #eef6f4; color: #0f3d3e; font-size: 9pt; }
+  td { font-size: 9.2pt; }
+  code, .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.5pt; background: #f3f5f5; padding: 1px 3px; border-radius: 3px; }
+  .cover { page-break-after: always; padding-top: 10mm; }
+  .eyebrow { color: #138a72; font-size: 10.5pt; font-weight: 700; letter-spacing: 1.7pt; text-transform: uppercase; margin-bottom: 8px; }
+  .subtitle { color: #4b5f5c; font-size: 13pt; margin: 8px 0 22px; }
+  .accent { height: 5px; width: 90px; background: #138a72; border-radius: 4px; margin: 16px 0; }
+  .meta { color: #6b7a78; font-size: 9.5pt; margin-bottom: 28px; }
+  .placeholder { background: #fff2bf; color: #6b4e00; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+  .note {
+    border-left: 4px solid #f0b429;
+    background: #fffaf0;
+    padding: 8px 10px;
+    margin: 12px 0;
+    font-size: 9pt;
+  }
+  .callout {
+    background: #f1f8f6;
+    border: 1px solid #cfe4df;
+    padding: 8px 10px;
+    margin: 9px 0;
+    border-radius: 4px;
+  }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 10px; page-break-inside: avoid; }
+  .step { background: #0f3d3e; color: #ffffff; padding: 7px 8px; border-radius: 4px; font-size: 8.4pt; text-align: left; line-height: 1.25; }
+  .step b { color: #7fe0c7; }
+  .case-table td:first-child, .case-table th:first-child { white-space: nowrap; }
+  .two-col { display: flex; gap: 14px; }
+  .two-col > div { flex: 1; }
+  .small { font-size: 8.6pt; color: #5b6b69; }
+  .metric { display: flex; gap: 8px; margin: 10px 0; }
+  .metric div { flex: 1; border: 1px solid #cfe4df; background: #f7fbfa; padding: 8px; border-radius: 5px; }
+  .metric strong { display: block; color: #0f3d3e; font-size: 16pt; line-height: 1.1; }
+  .metric span { color: #5b6b69; font-size: 8.4pt; }
+  .pass { color: #0b7a55; font-weight: 700; }
+  .warn { color: #9a6700; font-weight: 700; }
+  .page-break { page-break-before: always; }
+  .footer { margin-top: 18px; padding-top: 6px; border-top: 1px solid #d8e1df; color: #7b8b89; font-size: 8.2pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="eyebrow">Hackathon Project Report</div>
+  <h1>VeriClaim</h1>
+  <div class="subtitle">Evidence-first, auditable insurance claim review</div>
+  <div class="accent"></div>
+  <div class="meta">December 2026 &middot; Insurance claim assessment and fraud triage prototype</div>
+
+  <h2 style="margin-top: 0;">Team details</h2>
+  <table>
+    <tr><th style="width: 28%;">Field</th><th>Value</th></tr>
+    <tr><td>Team name (as registered)</td><td>Peer2Peer</td></tr>
+    <tr><td>Member 1</td><td>Nasr Eddine El Adaoui</td></tr>
+    <tr><td>Member 2</td><td>Salah Eddine Koulal</td></tr>
+  </table>
+
+  <div class="note">
+    Team details are provided for the Peer2Peer submission. This report describes the implementation and
+    results obtained in the submitted repository.
+  </div>
+
+  <div class="callout">
+    <strong>Submission summary.</strong> VeriClaim accepts a claim form, supporting documents and a policy,
+    builds an evidence-backed assessment, retrieves the applicable contract clauses, checks cross-modal
+    consistency, scores fraud risk, and returns a decision with a routing recommendation and citations.
+    On the four supplied synthetic evaluation cases it achieved <strong>4/4 correct end-to-end cases</strong>,
+    <strong>100% decision accuracy</strong>, a <strong>50% human-review rate</strong> and
+    <strong>100% fraud recall</strong>, with a mean processing time of <strong>0.272 seconds per claim</strong>.
+  </div>
+</section>
+
+<h2 style="margin-top: 0;">1. Project description</h2>
+<p>
+  Insurance claim handling requires adjusters to reconcile a declaration, a policy contract, repair
+  documents and damage photos. The work is repetitive, but the consequences of an inconsistent or
+  unexplained decision are significant. <strong>VeriClaim</strong> is a prototype claim-review assistant
+  that makes this process explicit and auditable: every output is tied to extracted evidence, retrieved
+  policy clauses and deterministic rules.
+</p>
+<p>
+  A user submits a claim through a Next.js interface. The backend validates the upload, parses the form
+  and documents, optionally analyzes damage images, retrieves the relevant policy clauses, stores all
+  evidence in a contract-compliant evidence store, runs consistency and fraud checks, and computes a
+  decision. The result contains a coverage outcome, a routing recommendation, a fraud-risk level, a
+  confidence score and the clause citations that support the decision.
+</p>
+
+<div class="two-col">
+  <div>
+    <h3>Why it matters for consumers</h3>
+    <p>
+      Claimants receive a faster, more transparent first assessment. The decision is explained through
+      citations and evidence rather than an opaque score. Ambiguous cases are routed to a human instead
+      of being silently accepted or rejected.
+    </p>
+  </div>
+  <div>
+    <h3>Why it matters for the business</h3>
+    <p>
+      Routine and complete claims can be triaged automatically, while missing evidence, contract
+      exclusions and inconsistencies are surfaced early. This reduces handling time, improves consistency
+      and creates an audit trail for every recommendation.
+    </p>
+  </div>
+</div>
+
+<h3>What the prototype demonstrates</h3>
+<ul>
+  <li>An end-to-end claim intake, processing and assessment workflow, including asynchronous background analysis.</li>
+  <li>Contract-grounded decisions: policy clauses are retrieved and cited in the assessment.</li>
+  <li>Multimodal evidence assembly from forms, PDF/TXT documents and images.</li>
+  <li>Deterministic decision routing with explicit human-review and fraud-review paths.</li>
+  <li>Reproducible evaluation against the organizer-provided synthetic cases, with saved machine-readable results.</li>
+</ul>
+
+<h2>2. Implemented architecture and workflow</h2>
+<table>
+  <tr><th style="width: 24%;">Layer</th><th>Implementation</th><th style="width: 34%;">Responsibility</th></tr>
+  <tr><td>Frontend</td><td>Next.js, React, TypeScript, Tailwind CSS</td><td>Claim submission, file upload, live pipeline status, assessment and evidence display.</td></tr>
+  <tr><td>API</td><td>FastAPI, Pydantic, Uvicorn</td><td>Claim creation, validation, status and assessment endpoints; background processing.</td></tr>
+  <tr><td>Persistence</td><td>SQLAlchemy, SQLite by default</td><td>Claims, users, policies, documents, evidence, assessments and decision history.</td></tr>
+  <tr><td>Analysis core</td><td>Python modules under <code>backend/core</code>, <code>parsing</code>, <code>vision</code>, <code>rag</code>, <code>fraud</code></td><td>Orchestration, extraction, evidence store, retrieval, consistency checks and decision engine.</td></tr>
+</table>
+
+<h3>Processing workflow</h3>
+
+<div class="flow">
+  <div class="step"><b>1.</b> Upload claim and evidence</div>
+  <div class="step"><b>2.</b> Validate and save</div>
+  <div class="step"><b>3.</b> Parse form and PDF/TXT</div>
+  <div class="step"><b>4.</b> Optional image analysis</div>
+  <div class="step"><b>5.</b> Retrieve policy clauses</div>
+  <div class="step"><b>6.</b> Build evidence store</div>
+  <div class="step"><b>7.</b> Consistency and fraud rules</div>
+  <div class="step"><b>8.</b> Decision and citations</div>
+</div>
+<ol>
+  <li><strong>Submit:</strong> the frontend sends the user, policy, claim type, description and attachments to <code>POST /api/claims</code>.</li>
+  <li><strong>Persist and schedule:</strong> the API stores the claim and schedules analysis as a background task.</li>
+  <li><strong>Normalize evidence:</strong> the form parser, PDF parser and optional vision detector produce structured evidence and extraction issues.</li>
+  <li><strong>Retrieve the contract:</strong> the RAG module indexes the synthetic auto policy and returns relevant clauses with similarity scores.</li>
+  <li><strong>Assemble the evidence store:</strong> form, document, image and contract evidence are written to the official evidence-store structure.</li>
+  <li><strong>Check consistency and fraud:</strong> date, amount, currency, reference and cross-modal rules produce risk indicators and a risk level.</li>
+  <li><strong>Decide and route:</strong> the decision engine returns covered, not covered, manual review or fraud review, with a confidence and citations.</li>
+  <li><strong>Expose results:</strong> the frontend polls <code>GET /api/claims/{id}/status</code> and reads <code>GET /api/claims/{id}/assessment</code>.</li>
+</ol>
+
+<h3>Routing semantics</h3>
+<table>
+  <tr><th>Decision</th><th>Route</th><th>Meaning</th></tr>
+  <tr><td><code>covered</code></td><td><code>automatic</code></td><td>Coverage is established and no blocking inconsistency was detected.</td></tr>
+  <tr><td><code>not_covered</code></td><td><code>automatic</code></td><td>A policy exclusion or mechanical exclusion applies; the contract clause is cited.</td></tr>
+  <tr><td><code>manual_review</code></td><td><code>human_review</code></td><td>Required evidence or contract context is missing, so a person must complete the assessment.</td></tr>
+  <tr><td><code>fraud_review</code></td><td><code>fraud_review</code></td><td>Inconsistencies or high fraud risk require specialist review.</td></tr>
+</table>
+
+<h2>3. Datasets used and their sources</h2>
+<table>
+  <tr><th style="width: 26%;">Dataset</th><th>Contents and use</th><th style="width: 28%;">Source</th></tr>
+  <tr>
+    <td>Synthetic claim pack</td>
+    <td>Four labelled claims with forms, policy records, contract clauses and expected outcomes. Used for the end-to-end evaluation.</td>
+    <td>Provided by the hackathon organizers in <code>data/synthetic-dataset</code>.</td>
+  </tr>
+  <tr>
+    <td>Sample claim</td>
+    <td>One form, three vector damage images, a repair estimate and an expected evidence-store example. Used for development and schema validation.</td>
+    <td>Provided by the organizers in <code>data/sample-claim</code>.</td>
+  </tr>
+  <tr>
+    <td>Official evidence contract</td>
+    <td>JSON schema defining the expected evidence-store shape.</td>
+    <td>Provided in <code>contracts/evidence-store.schema.json</code>.</td>
+  </tr>
+  <tr>
+    <td>Policy clauses</td>
+    <td>Synthetic auto contract and four synthetic policies covering collision, theft, glass, mechanical breakdown and third-party liability.</td>
+    <td>Provided synthetic data, seeded into the local database.</td>
+  </tr>
+</table>
+<p>
+  No real customer data, registration plates, addresses, signatures or production claims were used.
+  Public datasets such as VehiDE and CarDD are discussed in <code>DATASETS.md</code> as possible future
+  sources, but they are not required by, downloaded for, or redistributed with this submission. The
+  evaluation therefore measures the pipeline on a small, intentionally visible development set.
+</p>
+
+<h2>4. Models, algorithms and technologies</h2>
+<table>
+  <tr><th style="width: 22%;">Component</th><th>Approach</th></tr>
+  <tr><td>Claim form parsing</td><td>Deterministic extraction and validation of structured fields, dates, amounts, references and attachments.</td></tr>
+  <tr><td>Document parsing</td><td><code>pypdf</code> for PDF text extraction, with text normalization and source references.</td></tr>
+  <tr><td>Image analysis</td><td>Optional vision adapter using <code>transformers</code> and <code>torch</code> when local weights are available. The default core install degrades gracefully to an extraction issue.</td></tr>
+  <tr><td>Policy retrieval</td><td>Retrieval-augmented generation module using chunking, embeddings and similarity search. A deterministic hashing embedder is the fallback, so the pipeline runs without downloading a model.</td></tr>
+  <tr><td>Evidence store</td><td>Schema-driven evidence records with unique IDs, source references, confidence values and attributes.</td></tr>
+  <tr><td>Consistency checks</td><td>Cross-modal rules for incident and declaration dates, policy period, amount and currency, and references across documents.</td></tr>
+  <tr><td>Fraud scoring</td><td>Weighted risk rules: out-of-period incident, declaration before incident, late declaration, amount above policy limit, high amount, severity/cost discrepancy, unwitnessed high-severity claim, plus contradiction penalties.</td></tr>
+  <tr><td>Decision engine</td><td>Deterministic policy logic: mechanical/exclusion checks first, then fraud and ambiguity checks, then coverage with deductible handling. Outputs decision, route, confidence and citations.</td></tr>
+  <tr><td>Testing</td><td>Pytest for backend decision/risk regressions; Vitest and Testing Library for frontend validation, components and API behavior.</td></tr>
+</table>
+<p>
+  Fraud risk uses a bounded score. A score of 0.55 or more, or an inconsistent consistency status, yields
+  <code>high</code> risk; a score of 0.25 or more yields <code>medium</code>; otherwise the risk is
+  <code>low</code>. These thresholds are deliberate prototyping choices, not calibrated production values.
+</p>
+
+<h2>5. Modifications made to the starter project</h2>
+<ul>
+  <li>Integrated the analysis core into the FastAPI lifecycle: <code>POST /api/claims</code> now schedules the full orchestration pipeline.</li>
+  <li>Added the orchestrator, evidence store, decision engine, consistency checks, fraud scorer, form/PDF parsers and optional vision adapter.</li>
+  <li>Extended the assessment API schema with <code>route</code> so the frontend can distinguish automatic, human and fraud review.</li>
+  <li>Added policy retrieval grounding, clause citations and decision-history persistence.</li>
+  <li>Seeded the four synthetic policies and added a reproducible synthetic-case runner with artifact generation.</li>
+  <li>Built the frontend claim submission, upload, pipeline tracker, evidence viewer, risk panel and assessment views.</li>
+  <li>Added backend regression tests, frontend unit/component tests, lint/typecheck configuration and a production build check.</li>
+  <li>Replaced pip-based setup with <code>uv</code>, added a Makefile for install/run/test, and documented the workflow.</li>
+  <li>Hardened repository hygiene with an expanded <code>.gitignore</code>, no committed secrets, no databases, no uploads and no dependency folders.</li>
+</ul>
+
+<h2>6. Test cases and experimental protocol</h2>
+<p>
+  The four organizer-provided cases were submitted through the real HTTP API. The runner converts the
+  supplied SVG damage images to PNG and the repair text to PDF in a temporary directory, then uploads
+  the result as a normal claim. It polls the status endpoint until completion and compares the assessment
+  with the expected labels.
+</p>
+<table class="case-table">
+  <tr><th>Case</th><th>Scenario</th><th>Expected coverage</th><th>Expected route</th><th>Expected risk</th></tr>
+  <tr><td><code>CLM-SYN-001</code></td><td>Covered collision with complete evidence</td><td>covered</td><td>automatic</td><td>low</td></tr>
+  <tr><td><code>CLM-SYN-002</code></td><td>Covered collision with missing repair evidence</td><td>undetermined</td><td>human_review</td><td>unknown</td></tr>
+  <tr><td><code>CLM-SYN-003</code></td><td>Timing and amount inconsistencies</td><td>undetermined</td><td>fraud_review</td><td>high</td></tr>
+  <tr><td><code>CLM-SYN-004</code></td><td>Excluded type of damage</td><td>not_covered</td><td>automatic</td><td>low</td></tr>
+</table>
+<p><strong>Checks per case:</strong> processing completed, decision, route, coverage decision, fraud risk and all required citations. A case passes only if every check passes.</p>
+<p><strong>Additional checks:</strong> <code>uv run pytest -q</code> (5 backend tests), <code>npm run lint</code>, <code>npm run typecheck</code>, <code>npm test</code> (18 frontend tests) and <code>npm run build</code>.</p>
+
+<h2>7. Results and evaluation metrics</h2>
+<div class="metric">
+  <div><strong>4/4</strong><span>end-to-end cases passed</span></div>
+  <div><strong>100%</strong><span>decision accuracy</span></div>
+  <div><strong>50%</strong><span>human-review rate</span></div>
+  <div><strong>100%</strong><span>fraud recall</span></div>
+  <div><strong>0.272 s</strong><span>mean processing time</span></div>
+</div>
+<table class="case-table">
+  <tr><th>Case</th><th>Actual decision</th><th>Route</th><th>Risk</th><th>Confidence</th><th>Evidence</th><th>Result</th></tr>
+  <tr><td><code>CLM-SYN-001</code></td><td>covered</td><td>automatic</td><td>low</td><td>0.85</td><td>19</td><td class="pass">PASS</td></tr>
+  <tr><td><code>CLM-SYN-002</code></td><td>manual_review</td><td>human_review</td><td>unknown</td><td>n/a</td><td>14</td><td class="pass">PASS</td></tr>
+  <tr><td><code>CLM-SYN-003</code></td><td>fraud_review</td><td>fraud_review</td><td>high</td><td>0.90</td><td>19</td><td class="pass">PASS</td></tr>
+  <tr><td><code>CLM-SYN-004</code></td><td>not_covered</td><td>automatic</td><td>low</td><td>0.90</td><td>18</td><td class="pass">PASS</td></tr>
+</table>
+<p class="small">
+  Decision accuracy here is the end-to-end pass rate over decision, route, coverage, risk and required
+  citations on the four visible development cases. It is not a held-out benchmark. Human-review rate is
+  the share of cases routed to either human review or fraud review: 2/4 = 50%. Fraud recall is the share
+  of expected fraud cases routed to fraud review: 1/1 = 100%. Full details are stored in
+  <code>results/synthetic-test-results.json</code>.
+</p>
+
+<h2>8. Correct predictions, errors and false positives</h2>
+<h3>Correct predictions</h3>
+<ul>
+  <li><strong>CLM-SYN-001:</strong> correctly covered, routed automatically, low risk, and cited the required collision and deductible clauses (C-01 and C-05).</li>
+  <li><strong>CLM-SYN-002:</strong> correctly withheld a coverage decision because the repair estimate was missing, and routed the claim to human review.</li>
+  <li><strong>CLM-SYN-003:</strong> correctly detected inconsistent dates and amounts, producing fraud review with high risk and five risk indicators.</li>
+  <li><strong>CLM-SYN-004:</strong> correctly declined the claim as not covered and cited the exclusion clause C-02.</li>
+</ul>
+<h3>Errors and false positives</h3>
+<p>
+  There were <strong>no decision-level errors, no false positives and no false negatives</strong> on the four
+  labelled cases. One extraction-level issue occurred: the core installation does not include the optional
+  vision runtime (<code>torch</code>/weights), so image analysis returned an <code>extraction_failed</code>
+  issue for CLM-SYN-001, CLM-SYN-002 and CLM-SYN-003. The decision still passed because the remaining text
+  and document evidence was sufficient, but image-only evidence was not evaluated. This is an
+  extraction limitation, not a decision false positive.
+</p>
+<p>
+  A notable edge case is CLM-SYN-004: its internal fraud score was 0.70 because of consistency signals,
+  yet the exclusion rule correctly took precedence and produced <code>not_covered</code> with low fraud
+  risk. This is the intended policy for a clear exclusion, but it also shows a potential blind spot:
+  excluded claims with fraud indicators are not routed to fraud review.
+</p>
+
+<h2>9. Fraud-detection performance</h2>
+<table>
+  <tr><th>Metric</th><th>Result</th><th>Basis</th></tr>
+  <tr><td>Fraud recall</td><td>1.00</td><td>The only expected fraud case (CLM-SYN-003) was routed to fraud review.</td></tr>
+  <tr><td>Fraud precision</td><td>1.00</td><td>No non-fraud case was routed to fraud review.</td></tr>
+  <tr><td>Fraud score on CLM-SYN-003</td><td>1.00</td><td>Multiple weighted rule hits plus contradiction penalties.</td></tr>
+  <tr><td>Fraud score on clean cases</td><td>0.05</td><td>CLM-SYN-001 and CLM-SYN-002.</td></tr>
+  <tr><td>Risk indicators on CLM-SYN-003</td><td>5</td><td>Date, amount, reference and consistency signals.</td></tr>
+</table>
+<p>
+  These figures are based on a single positive fraud case, so precision and recall are descriptive only
+  and cannot be interpreted as production estimates. No trained fraud classifier was used; the score is
+  a transparent weighted rule system intended for triage.
+</p>
+
+<h2>10. Decision accuracy and human-review rate</h2>
+<p>
+  <strong>Decision accuracy was 100% (4/4).</strong> Every case matched the expected coverage outcome,
+  routing decision, fraud-risk level and required citations. <strong>The human-review rate was 50% (2/4):</strong>
+  CLM-SYN-002 was sent to human review for missing evidence and CLM-SYN-003 was sent to fraud review.
+  The two remaining cases were routed automatically, one as covered and one as not covered.
+</p>
+<p>
+  In a production setting, a 50% human-review rate on this deliberately varied set is appropriate:
+  the set was designed to include one normal claim, one missing-evidence claim, one fraud-pattern claim
+  and one exclusion. A real portfolio should be dominated by routine claims and have a much lower review
+  rate; that must be measured on a representative, held-out sample.
+</p>
+
+<h2>11. Processing time, estimated cost and limitations</h2>
+<table>
+  <tr><th style="width: 24%;">Item</th><th>Observation</th></tr>
+  <tr><td>Mean processing time</td><td>0.272 s per claim across the four cases (max 0.278 s), measured from submission to completed status.</td></tr>
+  <tr><td>Estimated incremental cost</td><td>0 EUR in the tested configuration: local CPU, deterministic rules, hashing embeddings and no paid API calls. Optional vision or hosted LLM inference would add compute or API cost.</td></tr>
+  <tr><td>Dataset size</td><td>Four visible synthetic cases; all names, amounts and events are fictional.</td></tr>
+  <tr><td>Image analysis</td><td>Disabled by default in the core install because the optional vision dependencies and weights are not included.</td></tr>
+  <tr><td>Persistence</td><td>SQLite by default, suitable for a demo but not for concurrent production workloads.</td></tr>
+  <tr><td>Policy coverage</td><td>Four synthetic policies and one synthetic auto contract; no real insurer wording or jurisdiction-specific rules.</td></tr>
+  <tr><td>Security and operations</td><td>No authentication, multi-tenancy, rate limiting, audit retention or production monitoring.</td></tr>
+</table>
+
+<h2>12. Challenges encountered and possible future improvements</h2>
+<h3>Challenges</h3>
+<ul>
+  <li>Keeping extracted fields coherent across form, document and image evidence, and deduplicating repeated contract references.</li>
+  <li>Ensuring timezone-aware declaration timestamps and consistent incident/declaration date comparisons.</li>
+  <li>Ordering decision rules correctly so a clear contract exclusion is evaluated before fraud routing, while still surfacing inconsistency signals.</li>
+  <li>Supporting an image pipeline without making the default install depend on large model downloads.</li>
+  <li>Keeping the frontend assessment view aligned with asynchronous backend status changes and partial extraction issues.</li>
+</ul>
+<h3>Future improvements</h3>
+<ul>
+  <li>Evaluate on a hidden, representative set and report confidence intervals, per-class precision/recall and calibration.</li>
+  <li>Add real OCR and document layout understanding for scanned PDFs and photographs of forms.</li>
+  <li>Install and benchmark the optional vision model on real damage images, with human-verifiable detections.</li>
+  <li>Calibrate fraud thresholds with labelled historical data and add a learned fraud model alongside the rules.</li>
+  <li>Expand the policy knowledge base, add versioned contracts and jurisdiction-specific clauses.</li>
+  <li>Add authentication, role-based access, audit retention, rate limiting and production monitoring.</li>
+  <li>Route excluded claims with high inconsistency scores to a secondary fraud check instead of auto-declining.</li>
+  <li>Measure cost and latency at realistic volume, including model inference and storage.</li>
+</ul>
+
+<h2>13. Reproducing the results</h2>
+<pre class="mono" style="white-space: pre-wrap; background: #f3f5f5; padding: 9px; border-radius: 4px; border: 1px solid #d8e1df;">make install
+make backend                       # terminal 1: API on http://127.0.0.1:8000
+make frontend                      # terminal 2: UI on http://127.0.0.1:3000
+make test-synthetic                # in a third terminal, with the API running
+cd backend &amp;&amp; uv run pytest -q     # 5/5 backend tests
+cd frontend &amp;&amp; npm run lint &amp;&amp; npm run typecheck &amp;&amp; npm test &amp;&amp; npm run build</pre>
+<p>
+  The runner writes <code>results/synthetic-test-results.json</code> and exits non-zero if any expected
+  check fails. The repository includes the four policies, the synthetic contract, the source cases and
+  the exact results used in this report.
+</p>
+
+<h2>14. Conclusion</h2>
+<p>
+  VeriClaim demonstrates an end-to-end, evidence-first approach to claim assessment: the decision is
+  produced by an explicit, reproducible pipeline rather than an unconstrained model, and every result
+  is backed by evidence records and policy citations. The strongest result is that all four supplied
+  cases were handled correctly, including the exclusion, missing-evidence and fraud scenarios, at a
+  mean latency below one third of a second in the tested configuration.
+</p>
+<p>
+  The main weaknesses are evaluation breadth and optional modality coverage. Four visible development
+  cases, a single fraud positive and a disabled vision runtime are enough to validate integration and
+  decision logic, but not enough to claim production accuracy. The next priority is a hidden,
+  representative evaluation set with calibrated risk thresholds, followed by OCR and real damage-image
+  inference. The rule-based design makes those upgrades additive rather than disruptive.
+</p>
+<div class="callout">
+  <strong>Self-assessment.</strong> Strong: auditable contract grounding, correct routing on the supplied
+  scenarios, fast local execution, clear failure handling. Weak: small evaluation set, no real OCR/vision
+  in the default install, uncalibrated fraud thresholds, and no production security or monitoring.
+</div>
+
+<div class="footer">
+  VeriClaim &middot; Hackathon project report &middot; Peer2Peer
+</div>
+
+</body>
+</html>
