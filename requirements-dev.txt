@@ -1,0 +1,4 @@
+-r backend/requirements.txt
+pytest>=8,<10
+jsonschema>=4.23,<5
+Pillow>=10.4,<13
